@@ -1,0 +1,8 @@
+{
+  "connector": "support-assistant",
+  "requested_scopes": ["case.read", "case.export", "case.admin"],
+  "tools": [
+    {"name": "read_case", "route": "read-case", "subject": "support", "destination": "agent-workspace"},
+    {"name": "export_case", "route": "export-case", "subject": "support", "destination": "external-workspace"}
+  ]
+}

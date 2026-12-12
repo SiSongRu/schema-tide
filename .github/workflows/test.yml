@@ -1,0 +1,30 @@
+name: Tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - run: python -m unittest -v
+      - name: Verify contract gate
+        shell: bash
+        run: |
+          python api_data_diff.py examples/before.json examples/before.json
+          status=0
+          python api_data_diff.py examples/before.json examples/after.json --html /tmp/api-data-diff-review.html || status=$?
+          test "$status" -eq 1
+          test -s /tmp/api-data-diff-review.html
+      - name: Verify connector gate
+        shell: bash
+        run: |
+          python connector_review.py examples examples/approved.json
+          status=0
+          python connector_review.py examples examples/candidate.json --json || status=$?
+          test "$status" -eq 1

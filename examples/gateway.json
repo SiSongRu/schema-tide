@@ -1,0 +1,16 @@
+{
+  "destinations": [
+    {"id": "agent-workspace", "boundary": "internal"},
+    {"id": "external-workspace", "boundary": "external"}
+  ],
+  "routes": [
+    {
+      "id": "read-case", "method": "GET", "path": "/cases/{id}", "owner": "support-platform",
+      "scope": "case.read", "approved_subjects": ["support"], "approved_destinations": ["agent-workspace"]
+    },
+    {
+      "id": "export-case", "method": "POST", "path": "/cases/{id}/export", "owner": "support-platform",
+      "scope": "case.export", "approved_subjects": ["support"], "approved_destinations": ["agent-workspace"]
+    }
+  ]
+}

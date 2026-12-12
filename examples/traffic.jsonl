@@ -1,0 +1,3 @@
+{"connector":"support-assistant","route":"read-case","subject":"support","destination":"agent-workspace"}
+{"connector":"support-assistant","route":"read-case","subject":"support","destination":"agent-workspace"}
+{"connector":"another-connector","route":"export-case","subject":"support","destination":"agent-workspace"}
