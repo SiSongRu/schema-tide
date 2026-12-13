@@ -2,7 +2,7 @@
 
 把网关路由、OpenAPI 契约、调用日志和应用权限清单关联起来。审查时可以追到接口负责人、访问主体、敏感字段和数据接收方，再用日志核对这条路径是否实际出现过。
 
-[交互演示 HTML](docs/index.html) · [待审配置](examples/candidate.json) · [MIT](LICENSE)
+[交互演示 HTML](docs/index.html) · [项目总览图](https://github.com/SiSongRu/agent-release-check/blob/main/docs/overview.png) · [待审配置](examples/candidate.json) · [MIT](LICENSE)
 
 ```sh
 python3 api_data_flow.py examples examples/approved.json
